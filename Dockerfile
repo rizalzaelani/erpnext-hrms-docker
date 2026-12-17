@@ -12,5 +12,5 @@ RUN bench get-app --branch v16.53.2 https://github.com/frappe/hrms.git \
               /home/frappe/.cache/yarn
 
 # Register hrms assets in the image-level assets dir (sites/assets is a symlink to it at runtime)
-COPY register_hrms_assets.py /tmp/register_hrms_assets.py
-RUN python3 /tmp/register_hrms_assets.py && rm /tmp/register_hrms_assets.py
+COPY --chown=frappe:frappe register_hrms_assets.py /tmp/register_hrms_assets.py
+RUN python3 /tmp/register_hrms_assets.py && rm -f /tmp/register_hrms_assets.py
